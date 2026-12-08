@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Code im Sonnenbad">
+  <meta name="description" content="Interaktiver Python-Lernkurs zu Listen, Suchen und Sortieren">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Code im Sonnenbad – Listen, Suchen & Sortieren</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="topbar">
+    <button class="icon-button mobile-only" id="menuButton" aria-label="Navigation öffnen">☰</button>
+    <button class="brand" id="homeButton" aria-label="Zur Startseite">
+      <span class="brand-icon">🏊</span>
+      <span>
+        <strong>Code im Sonnenbad</strong>
+        <small>Listen · Suchen · Sortieren</small>
+      </span>
+    </button>
+
+    <div class="top-stats" aria-label="Lernfortschritt">
+      <div class="stat-pill" title="Erfahrungspunkte">
+        <span>⭐</span><strong id="xpValue">0</strong><span>XP</span>
+      </div>
+      <button class="icon-button" id="profileButton" aria-label="Fortschritt anzeigen">🏅</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Kapitelnavigation">
+      <div class="sidebar-head">
+        <div class="pool-logo">🧺</div>
+        <div>
+          <strong>Sonnenbad-Assistent</strong>
+          <small>Listen, Suchen & Sortieren</small>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-item active" data-route="home"><span>🏠</span><span>Übersicht</span></button>
+        <button class="nav-item" data-route="chapter-1"><span>🧺</span><span>1 · Listen</span><span class="nav-progress" id="navProgress1">0%</span></button>
+        <button class="nav-item" data-route="chapter-2"><span>📊</span><span>2 · Auswerten</span><span class="nav-progress" id="navProgress2">0%</span></button>
+        <button class="nav-item" data-route="chapter-3"><span>🔎</span><span>3 · Suchen</span><span class="nav-progress" id="navProgress3">0%</span></button>
+        <button class="nav-item" data-route="chapter-4"><span>↕️</span><span>4 · Sortieren</span><span class="nav-progress" id="navProgress4">0%</span></button>
+        <button class="nav-item" data-route="chapter-5"><span>🏆</span><span>5 · Abschlusstest</span><span class="nav-progress" id="navProgress5">0%</span></button>
+        <button class="nav-item" id="checklistNav"><span>✅</span><span>Kompetenz-Checkliste</span></button>
+        <button class="nav-item" id="glossaryNav"><span>📚</span><span>Glossar</span></button>
+        <button class="nav-item" id="pdfNav"><span>📄</span><span>Antworten als PDF</span></button>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="sidebar-card-icon">💾</span>
+        <div>
+          <strong>Automatisch gespeichert</strong>
+          <small>Der Fortschritt bleibt auf diesem Gerät erhalten.</small>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <section id="view" aria-live="polite"></section>
+      <footer class="course-footer"><details><summary>KI-Nachweis und Hinweise</summary><p>KI-Nachweis: Die Konzeption, Gestaltung und technische Überarbeitung dieses Kurses erfolgten am 8. Dezember 2026 unter Nutzung von ChatGPT (GPT-6.2). Das KI-Werkzeug wurde insbesondere zur Strukturierung von Kursinhalten sowie zur Erstellung und Überarbeitung von HTML und CSS eingesetzt. Einzelne Grafiken wurden ebenfalls KI-gestützt erstellt. Die fachliche und redaktionelle Prüfung sowie die abschließende Auswahl und Anpassung der Inhalte erfolgen durch die kurserstellende Lehrkraft. Die Kennzeichnung orientiert sich an den Empfehlungen der Universität Hamburg zum Umgang mit generativer KI.</p><p>Der Kurs speichert im Gastmodus Daten lokal. Bei Anmeldung werden Nickname, Klasse, Passwort-Hash und Lernstand auf Netlify gespeichert. Verwenden Sie keine personenbezogenen Daten in Ihren Antworten. Kontakt und verbindliche Datenschutzhinweise werden durch die betreibende Schule ergänzt.</p></details></footer>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <dialog id="profileDialog">
+    <div class="dialog-head">
+      <div>
+        <small>IHR FORTSCHRITT</small>
+        <h2>🏅 Lernprofil</h2>
+      </div>
+      <button class="icon-button" id="closeProfile" aria-label="Dialog schließen">✕</button>
+    </div>
+    <div id="profileContent"></div>
+    <div class="dialog-actions">
+      <button class="button danger ghost" id="resetProgress">Fortschritt zurücksetzen</button>
+      <button class="button primary" id="closeProfileBottom">Schließen</button>
+    </div>
+  </dialog>
+
+
+  <dialog id="solutionConfirmDialog" class="solution-dialog confirm-dialog">
+    <div class="dialog-head">
+      <div>
+        <small>LÖSUNG ANZEIGEN</small>
+        <h2>🤔 Wirklich schon nachsehen?</h2>
+      </div>
+      <button class="icon-button" id="closeSolutionConfirm" aria-label="Dialog schließen">✕</button>
+    </div>
+    <div class="solution-confirm-body">
+      <p><strong>Sind Sie sicher, dass Sie die Lösung schon sehen möchten?</strong></p>
+      <p>Prüfen Sie Ihre Idee noch einmal oder nutzen Sie zunächst den Hinweis.</p>
+    </div>
+    <div class="dialog-actions">
+      <button class="button ghost" id="keepTryingSolution">Noch selbst versuchen</button>
+      <button class="button primary" id="confirmShowSolution">Lösung trotzdem anzeigen</button>
+    </div>
+  </dialog>
+
+  <dialog id="solutionDialog" class="solution-dialog">
+    <div class="dialog-head">
+      <div>
+        <small>MUSTERLÖSUNG</small>
+        <h2 id="solutionDialogTitle">Lösung</h2>
+      </div>
+      <button class="icon-button" id="closeSolution" aria-label="Dialog schließen">✕</button>
+    </div>
+    <div id="solutionContent" class="solution-content"></div>
+    <div class="dialog-actions">
+      <button class="button primary" id="closeSolutionBottom">Schließen</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <noscript>
+    <div class="noscript">Für dieses Lernspiel muss JavaScript aktiviert sein.</div>
+  </noscript>
+
+  <script src="script.js"></script>
+  <script src="account.js"></script>
+  <script src="patch-course.js"></script>
+  <script src="course-extras.js"></script>
+</body>
+</html>
